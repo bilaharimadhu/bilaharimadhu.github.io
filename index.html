@@ -1,93 +1,76 @@
 <!DOCTYPE html>
-<!--
-  PERSONAL RESEARCH WEBSITE for Bilahari Madhu  (single file: index.html)
-  ------------------------------------------------------------------------
-  HTML  (<body>)  -> the words and structure
-  CSS   (<style>) -> colours, fonts, layout
-  No JavaScript, no images, no icons. The four corner links on the front
-  page jump down to each section of the same page.
-  To edit: change the words between tags. Colours are in ":root" below.
--->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>Bilahari Madhu | Researcher</title>
   <meta name="description" content="Bilahari Madhu is a researcher working on platform labour, algorithmic management, and AI with humans in the loop in India.">
-
-  <!-- EB Garamond, a free web version of Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* ---------- COLOURS AND FONT ---------- */
-    :root {
-      --bg:    #FFFFFF;
-      --ink:   #000000;
-      --muted: #555555;   /* for secondary text; change to #000 for pure black */
-      --rule:  #000000;
-      --font:  "EB Garamond", Garamond, "Cormorant Garamond", Georgia, serif;
-    }
-
-    /* ---------- BASE ---------- */
+    :root { --bg:#EDEDE9; --ink:#161616; --muted:#55554F; --rule:#C4C4BD; --accent:#E4561B;
+            --font:"Instrument Sans","Helvetica Neue",Helvetica,Arial,sans-serif; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 1.3rem; line-height: 1.6; }
-    a { color: var(--ink); text-underline-offset: 4px; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-
-    /* ---------- FRONT PAGE: name in the middle, a link in each corner ---------- */
-    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 1.5rem; }
-    .hero h1 { margin: 0; font-weight: 400; font-size: clamp(2.8rem, 9vw, 6.5rem); line-height: 1.05; letter-spacing: -0.01em; text-align: center; }
-    .hero p { margin: 1.2rem auto 0; max-width: 28rem; text-align: center; font-style: italic; color: var(--muted); font-size: clamp(1.1rem, 2.4vw, 1.35rem); line-height: 1.4; }
-    .hero .name { text-align: center; }
-
-    .corner { position: absolute; padding: 1.5rem 1.75rem; font-size: 1.2rem; font-style: italic; text-decoration: none; }
-    .corner:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .tl { top: 0; left: 0; }
-    .tr { top: 0; right: 0; }
-    .bl { bottom: 0; left: 0; }
-    .br { bottom: 0; right: 0; }
-    @media (max-width: 520px) { .corner { padding: 1.1rem 1.1rem; font-size: 1.05rem; } }
-
-    /* ---------- SECTIONS: title on the left, content on the right ---------- */
-    section, footer { width: min(1200px, 100% - 4rem); margin: 0 auto; border-top: 1px solid var(--rule); }
-    section { display: grid; grid-template-columns: 230px minmax(0, 1fr); column-gap: 2.5rem; padding: 3.5rem 0; }
-    .head { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
-    h2 { margin: 0; font-weight: 400; font-size: 2.3rem; line-height: 1.1; }
-    .top { position: sticky; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 5; display: block; width: max-content; margin: 0 0 1rem 1rem; padding: .35rem .9rem; background: var(--bg); border: 1px solid var(--ink); border-radius: 2rem; font-size: 1.05rem; font-style: italic; text-decoration: none; }
-    h3 { margin: 2.5rem 0 .3rem; padding-bottom: .35rem; font-size: 1.3rem; font-weight: 600; border-bottom: 1px solid var(--rule); }
-    .body > :first-child { margin-top: 0; padding-top: 0; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 1.05rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--ink); text-underline-offset: 5px; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     p, li, h4 { text-wrap: pretty; }
-    section p { margin: 0 0 1.1rem; }
-    .entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 1.25rem; padding: .9rem 0; }
-    .when { font-style: italic; color: var(--muted); font-size: 1.05rem; padding-top: .2rem; }
-    .entry h4 { margin: 0 0 .25rem; font-size: 1.25rem; font-weight: 500; line-height: 1.3; }
-    .entry p { margin: 0; font-size: 1.1rem; color: var(--muted); }
-    .entry ul { margin: .4rem 0 0; padding-left: 1.1rem; font-size: 1.1rem; color: var(--muted); }
-    .entry li { margin-bottom: .35rem; }
-    .me { color: var(--ink); font-weight: 600; }     /* your name in author lists */
-    .links { font-size: 1.05rem; }
-    .links a { margin-right: 1.1rem; }
-    .interests { font-style: italic; color: var(--muted); }
-    footer { padding: 2rem 0 3rem; font-size: 1rem; color: var(--muted); }
-    @media (max-width: 800px) {
-      section, footer { width: calc(100% - 2.5rem); }
-      section { grid-template-columns: minmax(0, 1fr); row-gap: 1.5rem; }
-      .head { flex-direction: row; justify-content: space-between; align-items: baseline; }
-    }
-    @media (max-width: 560px) { .entry { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
 
+    /* Front page */
+    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 6rem 2rem; }
+    .name { width: min(1200px, 100%); margin: 0 auto; }
+    h1 { margin: 0 0 0 -.045em; font-weight: 500; font-size: clamp(3rem, 9vw, 7.5rem); line-height: 1; letter-spacing: -.045em; }
+    h1::after { content: ""; display: inline-block; width: .16em; height: .16em; margin-left: .08em; border-radius: 50%; background: var(--accent); }
+    .name p { max-width: 30rem; margin: 2rem 0 0; font-size: 1.2rem; line-height: 1.5; color: var(--muted); }
+    .corner { position: absolute; width: calc(50% - max(2rem, 50% - 600px)); padding: 1.5rem 0; font-weight: 500; text-decoration: none; }
+    .corner:hover { text-decoration: underline; text-decoration-color: var(--accent); }
+    .tl, .bl { left: max(2rem, 50% - 600px); } .tr, .br { right: max(2rem, 50% - 600px); text-align: right; }
+    .tl, .tr { top: 0; border-bottom: 1px solid var(--rule); }
+    .bl, .br { bottom: 0; border-top: 1px solid var(--rule); }
+
+    /* Sections: one grid for the whole page */
+    section, footer { width: min(1200px, 100% - 4rem); margin: 0 auto; border-top: 1px solid var(--ink); }
+    section { display: grid; grid-template-columns: 1fr 3fr; column-gap: 2rem; padding: 1.5rem 0 3.5rem; }
+    .body > :last-child, .body > .entry:last-child { margin-bottom: 0; padding-bottom: 0; }
+    .entry > div > :last-child, .points p:last-child { margin-bottom: 0; }
+    .orcid { margin-top: 1.5rem; }
+    h2 { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; }
+    section p { margin: 0 0 1rem; max-width: 44rem; }
+    #about .body > p:first-child { font-size: 1.6rem; line-height: 1.4; letter-spacing: -.015em; }
+    h3 { margin: 3.5rem 0 0; padding-bottom: .75rem; font-size: 1.05rem; font-weight: 600; }
+    h3:first-child { margin-top: 0; }
+    .interests { color: var(--muted); }
+    .entry { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); }
+    .body > .entry:first-child { border-top: 0; padding-top: 0; }
+    .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .entry h4 { margin: 0 0 .4rem; font-size: 1.15rem; font-weight: 500; line-height: 1.4; letter-spacing: -.01em; }
+    .entry p { margin: 0; color: var(--muted); }
+    .points { margin-top: 1rem; }
+    .entry .points p { margin-bottom: .75rem; }
+    .me { color: var(--ink); font-weight: 600; }
+    .links { margin-top: .5rem; }
+    .links a { margin-right: 1.25rem; }
+    footer { padding: 1.5rem 0 3rem; color: var(--muted); }
+
+    .top { position: sticky; bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); z-index: 5; display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin: 0 0 1rem 1.25rem; border-radius: 50%; background: var(--accent); color: var(--ink); font-size: 1.3rem; text-decoration: none; }
+
+    @media (max-width: 800px) {
+      .hero { padding: 6rem 1.25rem; }
+      .tl, .bl { left: 1.25rem; } .tr, .br { right: 1.25rem; }
+      .corner { width: calc(50% - 1.25rem); }
+      section, footer { width: calc(100% - 2.5rem); }
+      section { grid-template-columns: minmax(0,1fr); row-gap: 2rem; }
+      .entry { grid-template-columns: minmax(0,1fr); gap: .4rem; }
+    }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 
 <body>
 
-  <!-- ================= FRONT PAGE ================= -->
   <header class="hero" id="top">
     <a class="corner tl" href="#about">About</a>
     <a class="corner tr" href="#experience">Experience</a>
@@ -108,7 +91,7 @@
     <div class="body">
 
     <p>My work looks at gig and platform work, algorithmic management, and the role of humans in AI-enabled systems. It is mostly qualitative: in-depth interviews and fieldwork with workers, alongside policy analysis.</p>
-    <p>From 2022 to 2025 I was a Research Associate on Fairwork India at the International Institute of Information Technology Bangalore, where I led fieldwork in Kerala. I now work with Adalat AI on the adoption of AI tools in Kerala&rsquo;s courts, and I serve on a Government of Kerala technical committee on the online food delivery sector.</p>
+    <p>From 2022 to 2025 I was a Research Associate on Fairwork India at the International Institute of Information Technology Bangalore, where I led fieldwork in Kerala. I now work with Adalat AI on the adoption of AI tools in India&rsquo;s courts, and I serve on a Government of Kerala technical committee on the online food delivery sector.</p>
     <p class="interests">Interests: artificial intelligence and humans in the loop, technology and development, digital geography.</p>
     </div>
   </section>
@@ -121,7 +104,7 @@
       <div>
         <h4>State Associate, Kerala (Consultant)</h4>
         <p>Adalat AI</p>
-        <ul><li>Monitoring the deployment and adoption of AI tools for judges and court staff across courts in Kerala, and tracking their impact on case disposal rates.</li></ul>
+        <div class="points"><p>Monitoring the deployment and adoption of AI tools for judges and court staff across courts in India, and tracking their impact on case disposal rates.</p></div>
       </div>
     </div>
     <div class="entry">
@@ -129,7 +112,7 @@
       <div>
         <h4>Member, Technical Committee</h4>
         <p>Labour and Skills Department<br>Government of Kerala</p>
-        <ul><li>Formulating guidelines on service and wage provisions in the online food delivery sector.</li></ul>
+        <div class="points"><p>Formulating guidelines on service and wage provisions in the online food delivery sector.</p></div>
       </div>
     </div>
     <div class="entry">
@@ -137,12 +120,12 @@
       <div>
         <h4>Research Associate, Fairwork India</h4>
         <p>Centre for Information Technology and Public Policy<br>International Institute of Information Technology Bangalore<br>Supervisors: Dr Balaji Parthasarathy and Dr Janaki Srinivasan</p>
-        <ul>
-          <li>Contributed to the full research process, including designing and running a qualitative study of labour conditions in the platform economy, engaging 440+ gig workers and 10+ platform companies each year across five Indian cities.</li>
-          <li>Led fieldwork in Kerala, conducting 350+ in-depth interviews with gig workers on ride-hailing, food delivery, e-commerce and domestic service platforms.</li>
-          <li>Co-authored three Fairwork India Ratings reports (2022&ndash;2024), a peer-reviewed journal article, several book chapters, and conference papers on gig work, algorithmic management and platform governance.</li>
-          <li>Supported legislative processes in Kerala and Karnataka, including a policy workshop convened by the Kerala Labour Commissionerate.</li>
-        </ul>
+        <div class="points">
+          <p>Contributed to the full research process, including designing and running a qualitative study of labour conditions in the platform economy, engaging 440+ gig workers and 10+ platform companies each year across five Indian cities.</p>
+          <p>Led fieldwork in Kerala, conducting 350+ in-depth interviews with gig workers on ride-hailing, food delivery, e-commerce and domestic service platforms.</p>
+          <p>Co-authored three Fairwork India Ratings reports (2022&ndash;2024), a peer-reviewed journal article, several book chapters, and conference papers on gig work, algorithmic management and platform governance.</p>
+          <p>Supported legislative processes in Kerala and Karnataka, including a policy workshop convened by the Kerala Labour Commissionerate.</p>
+        </div>
       </div>
     </div>
     <div class="entry">
@@ -150,7 +133,7 @@
       <div>
         <h4>Research Intern</h4>
         <p>Centre for Development Studies<br>Supervisor: Dr Irudaya Rajan</p>
-        <ul><li>Conducted structured household surveys in Ernakulam, Kerala, for the Kerala Migration Survey 2018, funded by the Government of Kerala, Columbia University and the World Bank.</li></ul>
+        <div class="points"><p>Conducted structured household surveys in Ernakulam, Kerala, for the Kerala Migration Survey 2018, funded by the Government of Kerala, Columbia University and the World Bank.</p></div>
       </div>
     </div>
     </div>
@@ -179,7 +162,6 @@
   <section id="publications">
     <div class="head"><h2>Publications</h2></div>
     <div class="body">
-    <p>Also listed on <a href="https://orcid.org/0009-0008-4929-5301">ORCID</a>.</p>
 
     <h3>Peer-reviewed journal articles</h3>
     <div class="entry">
@@ -300,6 +282,7 @@
         <p><span class="me">Bilahari, M.</span> Master&rsquo;s thesis, Indian Institute of Technology Hyderabad.</p>
       </div>
     </div>
+    <p class="orcid">Also listed on <a href="https://orcid.org/0009-0008-4929-5301">ORCID</a>.</p>
     </div>
   </section>
 
@@ -361,7 +344,7 @@
   <section id="contact">
     <div class="head"><h2>Contact</h2></div>
     <div class="body">
-    <p>For collaborations, questions about my work, or speaking invitations, please write. References are available on request.</p>
+    <p>For collaborations or questions about my work, please write. References are available on request.</p>
 
     <div class="entry"><div class="when">Email</div><div><a href="mailto:bilahari.madhu@gmail.com">bilahari.madhu@gmail.com</a></div></div>
     <div class="entry"><div class="when">ORCID</div><div><a href="https://orcid.org/0009-0008-4929-5301">0009-0008-4929-5301</a></div></div>
@@ -371,7 +354,7 @@
     </div>
   </section>
 
-  <a class="top" href="#top">&uarr; Top</a>
+  <a class="top" href="#top" aria-label="Back to top">&uarr;</a>
   </main>
 
   <footer>&copy; Bilahari Madhu</footer>
